@@ -1,4 +1,6 @@
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/heliospool/HexOS/total?include_prereleases)
+
+> **BluAX:** this fork also has a BluAX branch for the Digital Shovel BluAxe (15 V USB-C PD). See [BLUAX.md](BLUAX.md).
 ![GitHub Release](https://img.shields.io/github/v/release/heliospool/HexOS?include_prereleases)
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/t/heliospool/HexOS)
 
