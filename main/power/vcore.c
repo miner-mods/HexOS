@@ -62,6 +62,22 @@ static TPS546_CONFIG get_tps546_config(const FamilyConfig * family)
         config.TPS546_INIT_SYNC_CONFIG = 0x10;    // Disable SYNC
         break;
 
+    case BLUAX: // BluAX: single-phase, USB-PD input up to 15 V, 1 ASIC (Digital Shovel values)
+        config.TPS546_INIT_PHASE = TPS546_INIT_PHASE_SINGLE;
+        config.TPS546_INIT_VIN_ON = 4.8;
+        config.TPS546_INIT_VIN_OFF = 4.5;
+        config.TPS546_INIT_VIN_UV_WARN_LIMIT = 0;
+        config.TPS546_INIT_VIN_OV_FAULT_LIMIT = 16.5;
+        config.TPS546_INIT_SCALE_LOOP = 0.25;
+        config.TPS546_INIT_VOUT_MIN = 0.95;
+        config.TPS546_INIT_VOUT_MAX = 2;
+        config.TPS546_INIT_VOUT_COMMAND = 1.2;
+        config.TPS546_INIT_IOUT_OC_WARN_LIMIT = 55.00;
+        config.TPS546_INIT_IOUT_OC_FAULT_LIMIT = 75.00;
+        config.TPS546_INIT_STACK_CONFIG = 0x0000; // 1 module
+        config.TPS546_INIT_SYNC_CONFIG = 0x10;    // Disable SYNC
+        break;
+
     case GEKKO_GAMMA_12V: // Single-phase, 12V input, 1 ASIC
         config.TPS546_INIT_PHASE = TPS546_INIT_PHASE_SINGLE;
         config.TPS546_INIT_VIN_ON = 11.0;

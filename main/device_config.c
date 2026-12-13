@@ -16,6 +16,19 @@ esp_err_t device_config_init(void * pvParameters)
 
     char * board_version = nvs_config_get_string(NVS_CONFIG_BOARD_VERSION);
 
+    // BluAX: the board ships as Gamma "602" and a stock update can leave a 60x value.
+    // Run any 60x / unset board id as the BluAX (320) profile in memory so the 15 V input
+    // is not rejected by the Gamma 6.5 V VIN overvoltage limit. NVS is not modified.
+    if (strlen(board_version) == 3 && board_version[0] == '6' && board_version[1] == '0') {
+        ESP_LOGW(TAG, "BluAX: boardversion '%s' handled as '320'", board_version);
+        free(board_version);
+        board_version = strdup("320");
+    } else if (strcmp(board_version, "000") == 0 || board_version[0] == 0) {
+        ESP_LOGW(TAG, "BluAX: boardversion unset, handled as '320'");
+        free(board_version);
+        board_version = strdup("320");
+    }
+
     for (int i = 0 ; i < ARRAY_SIZE(default_configs); i++) {
         if (strcmp(default_configs[i].board_version, board_version) == 0) {
             GLOBAL_STATE->DEVICE_CONFIG = default_configs[i];

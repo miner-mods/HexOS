@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 
@@ -22,9 +22,8 @@ export class GithubUpdateService {
 
 
   public getReleases(): Observable<GithubRelease[]> {
-    return this.httpClient.get<GithubRelease[]>(
-      'https://api.github.com/repos/heliospool/HexOS/releases'
-    ).pipe(
+    // BluAX build: GitHub release check disabled so a stock HexOS image (6.5 V Gamma limit) is never offered.
+    return of([] as GithubRelease[]).pipe(
       map((releases: GithubRelease[]) => releases.filter((release: GithubRelease) => !release.prerelease))
     );
   }

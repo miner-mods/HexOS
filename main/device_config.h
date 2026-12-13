@@ -45,6 +45,7 @@ typedef enum
     GEKKO_GT,
     GEKKO_GAMMA,
     GEKKO_GAMMA_12V,
+    BLUAX,
 } Family;
 
 typedef struct {
@@ -117,6 +118,8 @@ static const FamilyConfig FAMILY_GAMMA_TURBO = { .id = GAMMA_TURBO, .name = "Gam
 static const FamilyConfig FAMILY_GEKKO_GT    = { .id = GEKKO_GT,    .name = "GekkoAxe-GT", .asic = ASIC_BM1370, .asic_count = 2, .max_power =  60, .power_offset = 10, .nominal_voltage = 12, .voltage_domains = 1, .swarm_color = "cyan",     .oc_fault_default = 55, .oc_fault_max = 66 };
 static const FamilyConfig FAMILY_GEKKO_GAMMA = { .id = GEKKO_GAMMA, .name = "GekkoAxe-γ",  .asic = ASIC_BM1370, .asic_count = 1, .max_power =  40, .power_offset = 5,  .nominal_voltage = 5,  .voltage_domains = 1, .swarm_color = "green",    .oc_fault_default = 30, .oc_fault_max = 36 };
 static const FamilyConfig FAMILY_GEKKO_GAMMA_12V = { .id = GEKKO_GAMMA_12V, .name = "GekkoAxe-γ", .asic = ASIC_BM1370, .asic_count = 1, .max_power =  50, .power_offset = 5,  .nominal_voltage = 12, .voltage_domains = 1, .swarm_color = "green",    .oc_fault_default = 30, .oc_fault_max = 36 };
+// BluAX (Digital Shovel): single BM1370 Gamma-class board, USB-PD input, nominal 15 V. Ported from miner-mods/ESP-Miner bluax.
+static const FamilyConfig FAMILY_BLUAX       = { .id = BLUAX,       .name = "BluAx",      .asic = ASIC_BM1370, .asic_count = 1, .max_power =  40, .power_offset = 5,  .nominal_voltage = 15, .voltage_domains = 1, .swarm_color = "blue",     .oc_fault_default = 75, .oc_fault_max = 75 };
 
 static const FamilyConfig default_families[] = {
     FAMILY_MAX,
@@ -129,6 +132,7 @@ static const FamilyConfig default_families[] = {
     FAMILY_GEKKO_GT,
     FAMILY_GEKKO_GAMMA,
     FAMILY_GEKKO_GAMMA_12V,
+    FAMILY_BLUAX,
 };
 
 static const DeviceConfig default_configs[] = {
@@ -158,6 +162,7 @@ static const DeviceConfig default_configs[] = {
     { .board_version = "gekko-800",     .family = FAMILY_GEKKO_GT,        .EMC2103 = true,                                                             .temp_offset = -10, .TPS546 = true,                                                           .power_consumption_target = 36, },
     { .board_version = "gekko-601",     .family = FAMILY_GEKKO_GAMMA,     .EMC2101 = true, .emc_ideality_factor = 0x24, .emc_beta_compensation = 0x00,                     .TPS546 = true,                                                           .power_consumption_target = 19, },
     { .board_version = "gekko-601-12",  .family = FAMILY_GEKKO_GAMMA_12V, .EMC2101 = true, .emc_ideality_factor = 0x24, .emc_beta_compensation = 0x00,                     .TPS546 = true,                                                           .power_consumption_target = 25, },
+    { .board_version = "320",           .family = FAMILY_BLUAX,           .EMC2101 = true, .emc_ideality_factor = 0x24, .emc_beta_compensation = 0x00,                     .TPS546 = true,                                                           .power_consumption_target = 19, },
 };
 
 esp_err_t device_config_init(void * pvParameters);
